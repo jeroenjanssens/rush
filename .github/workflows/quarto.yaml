@@ -11,7 +11,9 @@ permissions: read-all
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # RSPM below serves binaries for noble (Ubuntu 24.04); on a newer
+    # ubuntu-latest they need system libraries that aren't there
+    runs-on: ubuntu-24.04
     concurrency:
       group: quarto-${{ github.event_name != 'pull_request' || github.run_id }}
     env:
