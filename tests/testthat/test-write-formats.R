@@ -7,7 +7,6 @@ test_that("writes Parquet when output ends in .parquet", {
     file = "data.csv",
     output = "out.parquet"
   )
-  expect_true(any(grepl('output_format = "parquet"', script)))
   expect_true(any(grepl("nanoparquet::write_parquet", script)))
   expect_true(any(grepl("^#\\|   - nanoparquet$", script)))
 })
@@ -20,7 +19,6 @@ test_that("output_format = 'parquet' works with explicit output", {
     output_format = "parquet",
     output = "out.parquet"
   )
-  expect_true(any(grepl('output_format = "parquet"', script)))
   expect_true(any(grepl("nanoparquet::write_parquet", script)))
 })
 
@@ -33,7 +31,6 @@ test_that("output_format = 'json' emits JSON output", {
     file = "data.csv",
     output_format = "json"
   )
-  expect_true(any(grepl('output_format = "json"', script)))
   expect_true(any(grepl("jsonlite::toJSON", script)))
   expect_true(any(grepl("^#\\|   - jsonlite$", script)))
 })
@@ -45,7 +42,6 @@ test_that("output_format = 'jsonl' emits JSONL output", {
     file = "data.csv",
     output_format = "jsonl"
   )
-  expect_true(any(grepl('output_format = "jsonl"', script)))
   expect_true(any(grepl("jsonlite::stream_out", script)))
   expect_true(any(grepl("^#\\|   - jsonlite$", script)))
 })
@@ -57,7 +53,6 @@ test_that("output = 'data.json' infers JSON format", {
     file = "data.csv",
     output = "data.json"
   )
-  expect_true(any(grepl('output_format = "json"', script)))
   expect_true(any(grepl("jsonlite::toJSON", script)))
 })
 
@@ -68,7 +63,6 @@ test_that("output = 'data.jsonl' infers JSONL format", {
     file = "data.csv",
     output = "data.jsonl"
   )
-  expect_true(any(grepl('output_format = "jsonl"', script)))
   expect_true(any(grepl("jsonlite::stream_out", script)))
 })
 
@@ -79,7 +73,7 @@ test_that("JSON uses default output_indent of 2", {
     file = "data.csv",
     output_format = "json"
   )
-  expect_true(any(grepl("output_indent = 2L", script)))
+  expect_true(any(grepl('pretty = 2L', script, fixed = TRUE)))
 })
 
 test_that("JSON uses custom output_indent", {
@@ -90,7 +84,7 @@ test_that("JSON uses custom output_indent", {
     output_format = "json",
     output_indent = 4L
   )
-  expect_true(any(grepl("output_indent = 4L", script)))
+  expect_true(any(grepl('pretty = 4L', script, fixed = TRUE)))
 })
 
 test_that("JSON output_indent = 0 means compact", {
@@ -101,7 +95,7 @@ test_that("JSON output_indent = 0 means compact", {
     output_format = "json",
     output_indent = 0L
   )
-  expect_true(any(grepl("output_indent = 0L", script)))
+  expect_true(any(grepl('pretty = FALSE', script, fixed = TRUE)))
 })
 
 # Arrow ----------------------------------------------------------------------
@@ -114,7 +108,6 @@ test_that("output_format = 'arrow' emits Arrow IPC output", {
     output_format = "arrow",
     output = "out.arrow"
   )
-  expect_true(any(grepl('output_format = "arrow"', script)))
   expect_true(any(grepl("arrow::write_ipc_file", script)))
   expect_true(any(grepl("^#\\|   - arrow$", script)))
 })
@@ -126,7 +119,6 @@ test_that("output = 'out.feather' infers Arrow format", {
     file = "data.csv",
     output = "out.feather"
   )
-  expect_true(any(grepl('output_format = "arrow"', script)))
   expect_true(any(grepl("arrow::write_ipc_file", script)))
 })
 
@@ -140,7 +132,6 @@ test_that("output_format = 'xlsx' emits Excel output", {
     output_format = "xlsx",
     output = "out.xlsx"
   )
-  expect_true(any(grepl('output_format = "xlsx"', script)))
   expect_true(any(grepl("writexl::write_xlsx", script)))
   expect_true(any(grepl("^#\\|   - writexl$", script)))
 })
@@ -152,7 +143,6 @@ test_that("output = 'out.xlsx' infers Excel format", {
     file = "data.csv",
     output = "out.xlsx"
   )
-  expect_true(any(grepl('output_format = "xlsx"', script)))
   expect_true(any(grepl("writexl::write_xlsx", script)))
 })
 
@@ -164,7 +154,7 @@ test_that("Excel uses custom output_sheet", {
     output = "out.xlsx",
     output_sheet = "Results"
   )
-  expect_true(any(grepl('output_sheet = "Results"', script)))
+  expect_true(any(grepl('stats::setNames(list(result), "Results")', script, fixed = TRUE)))
 })
 
 # Haven: SPSS ----------------------------------------------------------------
@@ -177,7 +167,6 @@ test_that("output_format = 'sav' emits haven::write_sav", {
     output_format = "sav",
     output = "out.sav"
   )
-  expect_true(any(grepl('output_format = "sav"', script)))
   expect_true(any(grepl("haven::write_sav", script)))
   expect_true(any(grepl("^#\\|   - haven$", script)))
 })
@@ -189,7 +178,6 @@ test_that("output = 'out.zsav' emits haven::write_sav with compress", {
     file = "data.csv",
     output = "out.zsav"
   )
-  expect_true(any(grepl('output_format = "zsav"', script)))
   expect_true(any(grepl('compress = "zsav"', script)))
 })
 
@@ -203,7 +191,6 @@ test_that("output_format = 'dta' emits haven::write_dta", {
     output_format = "dta",
     output = "out.dta"
   )
-  expect_true(any(grepl('output_format = "dta"', script)))
   expect_true(any(grepl("haven::write_dta", script)))
 })
 
@@ -217,7 +204,6 @@ test_that("output_format = 'sas7bdat' emits haven::write_sas", {
     output_format = "sas7bdat",
     output = "out.sas7bdat"
   )
-  expect_true(any(grepl('output_format = "sas7bdat"', script)))
   expect_true(any(grepl("haven::write_sas", script)))
 })
 
@@ -229,7 +215,6 @@ test_that("output_format = 'xpt' emits haven::write_xpt", {
     output_format = "xpt",
     output = "out.xpt"
   )
-  expect_true(any(grepl('output_format = "xpt"', script)))
   expect_true(any(grepl("haven::write_xpt", script)))
 })
 
@@ -243,7 +228,6 @@ test_that("output_format = 'duckdb' emits DuckDB write", {
     output_format = "duckdb",
     output = "out.duckdb"
   )
-  expect_true(any(grepl('output_format = "duckdb"', script)))
   expect_true(any(grepl("duckdb::duckdb\\(\\)", script)))
   expect_true(any(grepl("dbWriteTable", script)))
   expect_true(any(grepl("^#\\|   - duckdb$", script)))
@@ -257,7 +241,8 @@ test_that(".ddb extension resolves to duckdb format", {
     file = "data.csv",
     output = "out.ddb"
   )
-  expect_true(any(grepl('output_format = "duckdb"', script)))
+  expect_true(any(grepl("duckdb::duckdb\\(\\)", script)))
+  expect_true(any(grepl("dbWriteTable", script)))
 })
 
 # SQLite ---------------------------------------------------------------------
@@ -270,7 +255,6 @@ test_that("output_format = 'sqlite' emits SQLite write", {
     output_format = "sqlite",
     output = "out.sqlite"
   )
-  expect_true(any(grepl('output_format = "sqlite"', script)))
   expect_true(any(grepl("RSQLite::SQLite", script)))
   expect_true(any(grepl("dbWriteTable", script)))
   expect_true(any(grepl("^#\\|   - RSQLite$", script)))
@@ -287,7 +271,6 @@ test_that("output_format = 'rds' emits write_rds", {
     output_format = "rds",
     output = "out.rds"
   )
-  expect_true(any(grepl('output_format = "rds"', script)))
   expect_true(any(grepl("write_rds", script)))
 })
 
@@ -301,7 +284,6 @@ test_that("output_format = 'ods' emits readODS::write_ods", {
     output_format = "ods",
     output = "out.ods"
   )
-  expect_true(any(grepl('output_format = "ods"', script)))
   expect_true(any(grepl("readODS::write_ods", script)))
   expect_true(any(grepl("^#\\|   - readODS$", script)))
 })
@@ -316,7 +298,6 @@ test_that("output_format = 'fasta' emits microseq::writeFasta", {
     output_format = "fasta",
     output = "out.fasta"
   )
-  expect_true(any(grepl('output_format = "fasta"', script)))
   expect_true(any(grepl("microseq::writeFasta", script)))
   expect_true(any(grepl("^#\\|   - microseq$", script)))
 })
@@ -444,7 +425,6 @@ test_that("output_format = 'fastq' emits microseq::writeFastq", {
     output_format = "fastq",
     output = "out.fastq"
   )
-  expect_true(any(grepl('output_format = "fastq"', script)))
   expect_true(any(grepl("microseq::writeFastq", script)))
 })
 
@@ -458,7 +438,6 @@ test_that("output_format = 'yaml' emits yaml::as.yaml", {
     output_format = "yaml",
     output = "out.yaml"
   )
-  expect_true(any(grepl('output_format = "yaml"', script)))
   expect_true(any(grepl("yaml::as.yaml", script)))
   expect_true(any(grepl("^#\\|   - yaml$", script)))
 })
@@ -471,7 +450,7 @@ test_that("YAML uses default output_indent of 2", {
     output_format = "yaml",
     output = "out.yaml"
   )
-  expect_true(any(grepl("output_indent = 2L", script)))
+  expect_true(any(grepl('indent = 2L', script, fixed = TRUE)))
 })
 
 test_that("YAML uses custom output_indent", {
@@ -483,7 +462,7 @@ test_that("YAML uses custom output_indent", {
     output = "out.yaml",
     output_indent = 4L
   )
-  expect_true(any(grepl("output_indent = 4L", script)))
+  expect_true(any(grepl('indent = 4L', script, fixed = TRUE)))
 })
 
 # TOML ------------------------------------------------------------------------
@@ -496,7 +475,6 @@ test_that("output_format = 'toml' emits manual TOML writer", {
     output_format = "toml",
     output = "out.toml"
   )
-  expect_true(any(grepl('output_format = "toml"', script)))
   expect_false(any(grepl("RcppTOML", script)))
 })
 
@@ -508,7 +486,7 @@ test_that("TOML uses default record name 'record'", {
     output_format = "toml",
     output = "out.toml"
   )
-  expect_true(any(grepl('output_record = "record"', script)))
+  expect_true(any(grepl('"[[record]]"', script, fixed = TRUE)))
 })
 
 test_that("TOML uses custom output_record", {
@@ -520,7 +498,7 @@ test_that("TOML uses custom output_record", {
     output = "out.toml",
     output_record = "item"
   )
-  expect_true(any(grepl('output_record = "item"', script)))
+  expect_true(any(grepl('"[[item]]"', script, fixed = TRUE)))
 })
 
 # XML -------------------------------------------------------------------------
@@ -533,7 +511,6 @@ test_that("output_format = 'xml' emits xml2::write_xml", {
     output_format = "xml",
     output = "out.xml"
   )
-  expect_true(any(grepl('output_format = "xml"', script)))
   expect_true(any(grepl("xml2::write_xml", script)))
   expect_true(any(grepl("^#\\|   - xml2$", script)))
 })
@@ -546,8 +523,8 @@ test_that("XML uses default root 'root' and record 'record'", {
     output_format = "xml",
     output = "out.xml"
   )
-  expect_true(any(grepl('output_root = "root"', script)))
-  expect_true(any(grepl('output_record = "record"', script)))
+  expect_true(any(grepl('xml_new_root("root")', script, fixed = TRUE)))
+  expect_true(any(grepl('xml_add_child(.root, "record")', script, fixed = TRUE)))
 })
 
 test_that("XML uses custom output_root and output_record", {
@@ -560,8 +537,8 @@ test_that("XML uses custom output_root and output_record", {
     output_root = "plants",
     output_record = "observation"
   )
-  expect_true(any(grepl('output_root = "plants"', script)))
-  expect_true(any(grepl('output_record = "observation"', script)))
+  expect_true(any(grepl('xml_new_root("plants")', script, fixed = TRUE)))
+  expect_true(any(grepl('xml_add_child(.root, "observation")', script, fixed = TRUE)))
 })
 
 # Nesting behavior ------------------------------------------------------------
