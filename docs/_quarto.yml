@@ -84,3 +84,6 @@ format:
     theme: cosmo
     toc: true
     code-copy: true
+    include-in-header:
+      text: |
+        <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "dd1db00dcad3481a9186ee5748cbbcb4"}'></script>
