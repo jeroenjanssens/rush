@@ -154,7 +154,11 @@ test_that("Excel uses custom output_sheet", {
     output = "out.xlsx",
     output_sheet = "Results"
   )
-  expect_true(any(grepl('stats::setNames(list(result), "Results")', script, fixed = TRUE)))
+  expect_true(any(grepl(
+    'stats::setNames(list(result), "Results")',
+    script,
+    fixed = TRUE
+  )))
 })
 
 # Haven: SPSS ----------------------------------------------------------------
@@ -524,7 +528,11 @@ test_that("XML uses default root 'root' and record 'record'", {
     output = "out.xml"
   )
   expect_true(any(grepl('xml_new_root("root")', script, fixed = TRUE)))
-  expect_true(any(grepl('xml_add_child(.root, "record")', script, fixed = TRUE)))
+  expect_true(any(grepl(
+    'xml_add_child(.root, "record")',
+    script,
+    fixed = TRUE
+  )))
 })
 
 test_that("XML uses custom output_root and output_record", {
@@ -538,7 +546,11 @@ test_that("XML uses custom output_root and output_record", {
     output_record = "observation"
   )
   expect_true(any(grepl('xml_new_root("plants")', script, fixed = TRUE)))
-  expect_true(any(grepl('xml_add_child(.root, "observation")', script, fixed = TRUE)))
+  expect_true(any(grepl(
+    'xml_add_child(.root, "observation")',
+    script,
+    fixed = TRUE
+  )))
 })
 
 # Nesting behavior ------------------------------------------------------------
